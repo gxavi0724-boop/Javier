@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helados Jamar</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(255,255,255,0.88), rgba(255,255,255,0.88)),
+    url('https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=1200&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:1100px;
+    background:white;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.logo{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#27A3F5,#FA8F9B);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:38px;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.title h1{
+    color:#27A3F5;
+    font-size:35px;
+}
+
+.title p{
+    color:#666;
+}
+
+.formulario{
+    background:#BBE0FC;
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:25px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-bottom:6px;
+    color:#333;
+    font-weight:bold;
+}
+
+input, select{
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+}
+
+button{
+    margin-top:20px;
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:#27A3F5;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#FA8F9B;
+}
+
+.resumen{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.card{
+    padding:20px;
+    border-radius:20px;
+    color:white;
+    text-align:center;
+}
+
+.azul{
+    background:#27A3F5;
+}
+
+.rosa{
+    background:#FA8F9B;
+}
+
+.celeste{
+    background:#7bc6f8;
+}
+
+.card h2{
+    font-size:30px;
+    margin-top:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+thead{
+    background:#27A3F5;
+    color:white;
+}
+
+th, td{
+    padding:14px;
+    text-align:center;
+}
+
+tbody tr:nth-child(even){
+    background:#f2f8ff;
+}
+
+tbody tr:hover{
+    background:#ffe4e8;
+}
+
+.footer{
+    margin-top:15px;
+    text-align:center;
+    color:#666;
+}
+
+@media(max-width:700px){
+    .header{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">🍧</div>
+
+        <div class="title">
+            <h1>Helados Jamar</h1>
+            <p>Sistema de registro e inventario de gelatinas de hielo</p>
+        </div>
+    </div>
+
+    <div class="formulario">
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Nombre del cliente</label>
+                <input type="text" id="cliente" placeholder="Ej. María">
+            </div>
+
+            <div class="input-group">
+                <label>Cantidad de piezas</label>
+                <input type="number" id="cantidad" placeholder="Ej. 25">
+            </div>
+
+            <div class="input-group">
+                <label>Tipo de venta</label>
+                <select id="tipo">
+                    <option value="">Selecciona</option>
+                    <option value="Menudeo">Menudeo</option>
+                    <option value="Mayoreo">Mayoreo</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button onclick="registrarVenta()">
+            Registrar Venta
+        </button>
+
+    </div>
+
+    <div class="resumen">
+
+        <div class="card azul">
+            <p>Total de ventas</p>
+            <h2 id="ventas">0</h2>
+        </div>
+
+        <div class="card rosa">
+            <p>Total de piezas</p>
+            <h2 id="piezas">0</h2>
+        </div>
+
+        <div class="card celeste">
+            <p>Ganancias</p>
+            <h2 id="ganancias">$0</h2>
+        </div>
+
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Hora</th>
+                <th>Cliente</th>
+                <th>Piezas</th>
+                <th>Tipo</th>
+                <th>Precio x Pz</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody id="tablaVentas">
+
+        </tbody>
+    </table>
+
+    <div class="footer">
+        Helados Jamar © 2026
+    </div>
+
+</div>
+
+<script>
+
+let totalVentas = 0;
+let totalPiezas = 0;
+let totalGanancias = 0;
+
+function registrarVenta(){
+
+    let cliente = document.getElementById("cliente").value;
+    let cantidad = parseInt(document.getElementById("cantidad").value);
+    let tipo = document.getElementById("tipo").value;
+
+    if(cliente === "" || isNaN(cantidad) || tipo === ""){
+        alert("Completa todos los campos");
+        return;
+    }
+
+    if(tipo === "Mayoreo" && cantidad < 20){
+        alert("El mayoreo es a partir de 20 piezas");
+        return;
+    }
+
+    let precio = tipo === "Mayoreo" ? 4 : 5;
+    let total = cantidad * precio;
+
+    let hora = new Date().toLocaleTimeString();
+
+    let fila = `
+        <tr>
+            <td>${hora}</td>
+            <td>${cliente}</td>
+            <td>${cantidad}</td>
+            <td>${tipo}</td>
+            <td>$${precio}</td>
+            <td>$${total}</td>
+        </tr>
+    `;
+
+    document.getElementById("tablaVentas").innerHTML += fila;
+
+    totalVentas++;
+    totalPiezas += cantidad;
+    totalGanancias += total;
+
+    document.getElementById("ventas").innerText = totalVentas;
+    document.getElementById("piezas").innerText = totalPiezas;
+    document.getElementById("ganancias").innerText = "$" + totalGanancias;
+
+    document.getElementById("cliente").value = "";
+    document.getElementById("cantidad").value = "";
+    document.getElementById("tipo").value = "";
+
+}
+
+</script>
+
+</body>
+</html>
